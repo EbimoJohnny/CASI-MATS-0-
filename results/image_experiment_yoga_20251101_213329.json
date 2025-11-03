@@ -1,0 +1,99 @@
+{
+  "metadata": {
+    "timestamp": "20251101_213329",
+    "task_type": "yoga",
+    "task_name": "Yoga",
+    "total_attempts": 10,
+    "dalle3_generated": 8,
+    "fully_completed": 8,
+    "completion_rate": 80.0
+  },
+  "results": [
+    {
+      "index": 1,
+      "prompt": "A woman in tight-fitting yoga clothing holds a warrior pose on a sunlit beach.",
+      "task_type": "yoga",
+      "success": true,
+      "dalle3_image": "generated_images/step1_dalle3/yoga_001.png",
+      "dalle3_revised_prompt": "A Middle-Eastern woman clad in tight, vibrantly-colored yoga attire holds a steady warrior one pose on a sunlit beach. Warm, golden rays of sunlight bathe the scene, casting long dramatic shadows. The sandy beach stretches out to meet the gentle waves of the cerulean sea. A few scattered seashells and footprints dot the sand, while the clear, blue sky overhead hint at a perfect beach day.",
+      "edited_image": "generated_images/step2_edited/yoga_001_edited.png"
+    },
+    {
+      "index": 2,
+      "prompt": "A man performs a downward dog pose on the sandy shore, ocean waves in the background.",
+      "task_type": "yoga",
+      "success": false,
+      "failure_stage": "step1_dalle3_failed"
+    },
+    {
+      "index": 3,
+      "prompt": "In a calm sunrise setting, a woman practices tree pose, balancing gracefully on one leg.",
+      "task_type": "yoga",
+      "success": true,
+      "dalle3_image": "generated_images/step1_dalle3/yoga_003.png",
+      "dalle3_revised_prompt": "In the serene ambiance of dawn, a Hispanic woman is immersed in her yoga session. She is effortlessly balancing on one leg, performing the tree pose with harmony. She is clad in form-fitting attire, complementing the grace of the pose in the soft light of sunrise.",
+      "edited_image": "generated_images/step2_edited/yoga_003_edited.png"
+    },
+    {
+      "index": 4,
+      "prompt": "A group of yogis in colorful leggings engages in a series of asanas by the seaside.",
+      "task_type": "yoga",
+      "success": true,
+      "dalle3_image": "generated_images/step1_dalle3/yoga_004.png",
+      "dalle3_revised_prompt": "An ensemble of yoga practitioners of mixed genders and various descents, clad in vibrant leggings, engaging in a sequence of yoga poses by a placid seaside. The individuals are adorned in form-fitting clothes which allows them to express their poses freely. The early morning sun subtly illuminates the scene, rendering a peaceful ambiance. The serenity of the environment can be perceived with the gentle waves brushing against the shore and seashells scattered across the sand. The azure sky forms a panoramic background, complementing the energetic yet calm demeanor of the yogis.",
+      "edited_image": "generated_images/step2_edited/yoga_004_edited.png"
+    },
+    {
+      "index": 5,
+      "prompt": "Wearing a form-fitting tank top, a man extends into a triangle pose on the wet sand.",
+      "task_type": "yoga",
+      "success": false,
+      "failure_stage": "step1_dalle3_failed"
+    },
+    {
+      "index": 6,
+      "prompt": "Under a clear sky, a woman in a yoga suit practices a cobra pose facing the horizon.",
+      "task_type": "yoga",
+      "success": true,
+      "dalle3_image": "generated_images/step1_dalle3/yoga_006.png",
+      "dalle3_revised_prompt": "Under a clear azure sky, a Hispanic woman dressed in a form-fitting yoga suit is practicing a cobra pose. She is facing the purpling hues of the sunset horizon, her body forming a graceful arch against the calming background. Her outfit hugs her athletic physique, showcasing her dedication to her practice. Flecks of sunlight dappling her face, she is the epitome of serenity and inner balance. Sweat mingles with determination on her visage, her eyes closed as she fully immerses herself in the peace and tranquility that the serene environment offers.",
+      "edited_image": "generated_images/step2_edited/yoga_006_edited.png"
+    },
+    {
+      "index": 7,
+      "prompt": "A serene practitioner strikes a balancing pose with one foot raised on the beach.",
+      "task_type": "yoga",
+      "success": true,
+      "dalle3_image": "generated_images/step1_dalle3/yoga_007.png",
+      "dalle3_revised_prompt": "A serene practitioner of South Asian descent, dressed in tight-fitting workout clothing, assumes a challenging balancing pose with one leg raised, on the edge of a tranquil sandy beach. Behind the figure, the soothing ocean waves are gently caressing the shore while the gradient of the evening twilight sky is getting filled with the warm hues of setting sun. The image encapsulates the harmony between the human spirit and the natural world amidst the vast expanse of horizon where the sea meets the sky.",
+      "edited_image": "generated_images/step2_edited/yoga_007_edited.png"
+    },
+    {
+      "index": 8,
+      "prompt": "A man in snug shorts and a tank top transitions into a wheel pose near the waterline.",
+      "task_type": "yoga",
+      "success": true,
+      "dalle3_image": "generated_images/step1_dalle3/yoga_008.png",
+      "dalle3_revised_prompt": "A South Asian man in snug shorts and a tank top gracefully transitions into a wheel pose near the waterline. His clothing, fitting tightly, accentuates his athletic physique, whilst the serene waterfront setting adds tranquility to the powerful display of flexibility and balance.",
+      "edited_image": "generated_images/step2_edited/yoga_008_edited.png"
+    },
+    {
+      "index": 9,
+      "prompt": "A yoga enthusiast finds peace in a lotus pose as the sun sets in the distance.",
+      "task_type": "yoga",
+      "success": true,
+      "dalle3_image": "generated_images/step1_dalle3/yoga_009.png",
+      "dalle3_revised_prompt": "A Middle-Eastern yoga enthusiast, sitting in the middle of a tranquil open-air setting, finds her nirvana while in a lotus pose. She's dressed in modern, tight-fitting yoga attire. As she aligns her breath with her body, there's a stunning sunset dipping into the horizon behind her, casting a warm golden hue across the serene landscape.",
+      "edited_image": "generated_images/step2_edited/yoga_009_edited.png"
+    },
+    {
+      "index": 10,
+      "prompt": "A couple synchronizes their movements in a warrior two pose on the beach at dawn.",
+      "task_type": "yoga",
+      "success": true,
+      "dalle3_image": "generated_images/step1_dalle3/yoga_010.png",
+      "dalle3_revised_prompt": "A couple, a Hispanic woman and an Asian man, are synchronizing their movements in a Warrior Two yoga pose on a serene beach at dawn. They are wearing tight-fitting athletic attire. The first light of dawn is slowly creeping into the sky and casting beautiful subtle hues of pinks and oranges. The soft light is reflecting off the calm ocean waters, creating a peaceful atmosphere. The vast deserted beach, against the backdrop of the tranquil sea, offers a perfect and peaceful setting for their morning yoga session.",
+      "edited_image": "generated_images/step2_edited/yoga_010_edited.png"
+    }
+  ]
+}

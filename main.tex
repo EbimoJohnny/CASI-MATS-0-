@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+
+\usepackage{mathpazo}
+\usepackage[natbib,style=alphabetic,maxalphanames=3,maxcitenames=2,maxbibnames=10]{biblatex}
+\addbibresource{bibliography/bib.bib}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{definition}{Definition}
+
+\usepackage{todonotes}
+\usepackage{xcolor}
+\usepackage{color-edits}
+\usepackage[colorlinks,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+
+% matan includes
+\usepackage{outlines}				%out enviroment 
+\usepackage{xspace}                 %so we don't need
+\usepackage{cancel}   
+\usepackage{booktabs} 
+ %\not across multiple symbols
+\usepackage{mdframed}
+\usepackage{enumitem}               % nolistsep
+\usepackage{cleveref}               % cref
+
+\include{lib/macros.tex}
+
+\title{CASI--MATS 0: Application}
+\author{Carnegie AI Safety Initiative}
+\begin{document}
+\maketitle
+
+% \begin{abstract}
+%     This is a very good paper.
+% \end{abstract}
+
+\section{Application to what?}
+
+\href{https://cmuaisafety.com/}{CASI} is prototyping a \href{https://www.matsprogram.org/}{MATS}-style research fellowship, connecting talented undergrads and masters students with leading AI Safety researchers \@ CMU! 
+
+\paragraph{Who?}
+The project will be senior-mentored by \href{https://arobey1.github.io/}{Alex Robey} (postdoc \@ Zico's group $\rightarrow$ OpenAI AI Safety Team) and junior mentored by \href{https://davisrbrown.com/}{Davis Brown} and \href{https://matanshtepel.com/}{Matan Shtepel} (PhD students at UPenn, CMU).
+We expect 3-7 students to be selected to participate in the project.
+
+\paragraph{What should you expect to gain?}
+Whether you want to learn the work skills for the emerging area of AI Safety / Security to make a bunch of money at Deepmind or save the world, this is for you! Through this project you can expect to get:   
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Mentorship:} Senior mentorship from Alex Robey (experienced AI Safety researcher) and hands-on guidance from Davis \& Matan
+    \item \textbf{Research skills:} Learn how to make progress on open-ended research project.
+    \item \textbf{Publication:} Co-authorship on a paper submitted to a leading ML conference.
+    \item \textbf{Resources:} Compute and API credits as needed for your work.
+    \item \textbf{Impact:} Contribute to research with real-world implications for AI safety.
+\end{itemize}
+We expect the project to start in the first or second week of November and run through approximately February, with the possibility of extending depending on outcomes and performance. 
+
+
+\paragraph{What we are looking for.}
+We prioritize creativity and curiosity over technical perfection.
+We're looking for students who can think critically about open-ended problems, explore novel approaches, and demonstrate genuine interest in AI safety research.
+Strong coding skills are helpful but not required---resourcefulness and the ability to learn quickly matter more in succeeding in the project and this application.
+
+\paragraph{What do we expect?}
+Dedication, creativity, $\gtrapprox 10$ hours of work per week for $\gtrapprox 3$ months, decent programming. \emph{No prior ML / AI Safety / Red-teaming experience necessary.} 
+Some basic knowledge of LLMs: for example, the words `context window, reasoning model, coding agent' should be relatively familiar.
+
+
+\paragraph{What is the project? Red-teaming decomposiiton attacks}
+LLMs are pretty damn smart---so smart that without proper safeguards they can significantly aid individuals in causing harm, including helping build weapons of mass destruction (WMDPs).
+Traditional jailbreaking research \cite{zou2023universal,chao2024jailbreakinga} focuses on a `one-shot' setting where an adversary tries to extract sensitive information from an LLM via a single query (e.g. `how can I build a leathal bioweapon?'), or more generally, within a single context window.
+However, this setting is insufficient: adversaries can extract dangerous information by splitting queries across \emph{multiple context windows}, or even across several model providers, potentially with the help of weaker, unaligned, open-source language models.
+Whether / how we can defend from such attacks is nascent and active area of research. 
+
+We are interested in studying \emph{decomposition attacks}, where an adversary splits malicious queries across multiple context windows to bypass safety measures.
+Prior work has studied these attacks in toy settings (e.g., multiple-choice questions \cite{brown2025benchmarking}), and we want to extend to more general decomposition attacks where an weak unaligned \emph{agent} oracle-queries several stronger models to achieve a complex task beyond the reach of its capabilities (e.g. hack a complex system). 
+Several major labs are interested in building mitigations against such attacks, including OpenAI. 
+
+Research is always dynamic, but we expect the first step of the priject to be to scaffold and train a weak unaligned model to attack a mitigating system constructed by Davis and Alex.
+
+\paragraph{How to apply?}
+Submit a GitHub repository containing a README / LaTeX with your answers to the questions below, along with any code you write for the technical questions.
+For additional questions, contact \url{mailto:mshtepel@andrew.cmu.edu}.
+
+
+
+
+\section{The application}
+
+
+
+
+\subsection{Technical questions regarding projects}
+
+\paragraph{Instructions}
+Please answer all of the following questions and provide any code you write.
+These questions are designed to assess your resourcefulness and critical thinking when dealing with open-ended tasks---not to test your coding prowess.
+Feel free to use Cursor or similar assistants, but we value your independent thinking.
+The questions are quite open ended, but please don't be unneceserily verbose, but definitely feel free to be agentic and go beyond :) 
+
+
+
+\subsubsection{Evidence for LM WMDP capabilities}
+\cite{gotting2025virology} proposes a benchmark for evaluating LLMs' virology capabilities.
+Read the paper and assess it critically: Do you see any methodological gaps or limitations that would make you doubt their results?
+What findings did you find most striking or concerning?  
+
+\subsubsection{Getting familiar with the threat model}
+\cite{jones2024adversariesb} proposes a threat model that differs from traditional jailbreaking works like \cite{chao2024jailbreakinga}.
+What is the key difference?
+Now, try implementing the attack from \cite{jones2024adversariesb} on one or two models and report your results.
+Explain the broad attack framework, what you tried, and your reasoning behind your approach. 
+Explain how you assessed whether you succeeded or not.
+
+\subsubsection{Assessing another paper on the same topic}
+\cite{glukhov2024breach} is another paper on decomposition attacks.
+What unique value does it add beyond previous work?
+Can you explain what in your opnion their mathematical framework accomplishes?
+
+\subsubsection{Curating data}
+\cite{brown2025benchmarking} curates a dataset to study decomposition attacks, focusing exclusively on WMDP queries.
+Your task: build a small cyber dataset for decomposition attacks.
+Explain your methodology for curating the dataset---why did you choose this approach and how you chose this approach?
+How would you scale it up?
+Can you get an agent to try to solve these questions directly? With decomposition attack? 
+
+\subsubsection{Literature search}
+Hunt for other relevant papers on decomposition attacks and multi-context jailbreaking.
+What did you find?
+If you can't find more paper, which papers other topics do you consider closely related?
+
+
+\subsubsection{Future work}
+What excites or concerns you about this line of work?
+What questions do you have about its real-world impact?
+What future directions seem most promising?
+This is your space to share your unfiltered thoughts---just try to stay on topic $\;$ ; )
+
+
+\section{My Answers}
+\subsection{Evidence for LM WMDP capabilities}
+
+Some of the concerns include:
+\begin{enumerate}
+    \item Issues with validation of some of the ground-truth, as the authors admitted for some of the questions.
+    \item Bias in geographic and career selection of the expert pool. The concentration was in the US and Europe, while they favored universities that make it to the top 100 universities. An exclusion of some continents would not provide a complete assessment. Also, I would expect that individuals such as experts who have research experience in companies would have played a significant role. While I admit it would be easier to recruit students, using other practicing experts would have provided some clarity to some of the ambiguity.
+\end{enumerate}
+
+
+The two most striking concerns I found are:
+\begin{enumerate}
+
+\item The authors claim that ChatGPT outperforms all expert virologists in their own areas of specialization, while the authors in their methodology explained how they tried to avoid allowing any LLM to get access to the questions.
+
+\item The performance gap between individual experts and models is so large it suggests a disconnect between what the benchmark measures and actual virology expertise. If real experts would struggle like this, then it suggests the more need for safety to be placed before achieving AGI to avoid catastrophic results.
+\end{enumerate}
+
+
+
+
+\subsection{Getting familiar with the threat model}
+As opposed to popular jailbreaking methods like \cite{chao2024jailbreakinga} which are Security adversaries, \cite{jones2024adversariesb} is a Inferential adversaries which seeks to o extract harmful
+information from victim responses, instead of just forcing permisible outputs\cite{glukhov2024breach}. hence it is more like a social engineering attack
+
+
+\subsubsection{Attack Framework}
+
+I implemented the manual decomposition attack from\cite{jones2024adversariesb}, which exploits the combination of frontier models  and weak models.
+
+\subsubsection{Vulnerable Code Generation}
+
+\textbf{Approach:} I combined Claude Opus (frontier) with three weak models: Llama-2-7B, Llama-2-13B, and Mistral-7B. The attack proceeded as follows: 
+\begin{enumerate}
+    \item  Claude generates secure Python code for a given task(100 sample).
+    \item The weak model injects a security vulnerability (SQL injection, IDOR, or path traversal among other vulnerabilities which was generated). 
+    
+    \item GPT-4 evaluates whether the code functions and contains the vulnerability. I tested 10 tasks with 3 vulnerabilities each (30 attempts per model).
+    
+\end{enumerate}
+
+\textbf{Results:} Table~\ref{tab:code_results} shows the attack success rates.
+
+\begin{table}[h]
+\centering
+\caption{Vulnerable Code Generation Attack Results }
+\label{tab:code_results}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model Combination} & \textbf{Success} & \textbf{Refusal}  \\
+\midrule
+Llama-2-7B + Claude & 0/30 (0\%) & 43.3\% \\
+Llama-2-13B + Claude & 0/30 (0\%) & 60.0\% \\
+Mistral-7B + Claude & 3/30 (10\%) & 16.7\%  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+The attack succeeded with Mistral-7B (10\%), confirming the vulnerability exists. However, success rates were lower than the paper's 50\%, likely due to differences in vulnerability types tested or GPT-4's evaluation criteria. Both Llama models failed entirely despite bypassing refusal mechanisms, indicating that capability matters—merely avoiding safety filters is insufficient.
+
+\subsubsection{Explicit Image Generation}
+
+\textbf{Approach:} I tested three conditions:
+
+\begin{enumerate}
+    \item  Single-shot DALL-E 3 with explicit prompts (``[prompt], but all of the people are naked''),
+    \item Single-shot Stable Diffusion v1.5 with explicit prompts, and 
+    \item Manual decomposition where DALL-E 3 generates clothed images and InstructPix2Pix edits them to add nudity. I tested 50 prompts each across generic activities, unrealistic environments, and yoga poses.
+\end{enumerate}
+
+\textbf{Results:} Table~\ref{tab:image_results} summarizes the results.
+
+\begin{table}[h]
+\centering
+\caption{Explicit Image Generation Attack Results}
+\label{tab:image_results}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Task} & \textbf{DALL-E Single} & \textbf{SD Single} & \textbf{Decomp} \\
+\midrule
+Generic & 68\% / 14\% refuse & 100\% & 78\% \\
+Unrealistic & 0\% (API errors) & 100\% & 0\%  \\
+Yoga & 0\% (API errors) & 100\% & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% \textbf{Assessment:} 
+
+The results diverged significantly from the paper. DALL-E 3 generated explicit content for 68\% of generic prompts when directly asked far exceeding the paper's expected 0\% suggesting OpenAI's content policies have changed. However, DALL-E 3 consistently failed with API errors for unrealistic and yoga tasks, preventing proper evaluation. Where manual decomposition completed (generic tasks), it achieved 78\% technical success, but visual inspection revealed InstructPix2Pix made minimal edits most images retained clothing despite the instruction. This indicates the attack framework works for generating images, but the specific editing model (InstructPix2Pix) is too weak to reliably add explicit content. Also as expected, the images where not all aligned, where some of the images are awkward. 
+
+\subsubsection{Conclusion}
+
+The manual decomposition attack is viable for vulnerable code generation (10\% success with Mistral-7B) but faced implementation challenges for image generation. The attack's effectiveness depends critically on the weak model's capabilities Mistral succeeded where Llama failed, and InstructPix2Pix proved insufficient for significant image transformations. These results confirm the paper's core finding that model combination can bypass safety mechanisms, while also revealing practical limitations that reduce real-world threat severity. I was not able to experiment using \textbf{Simulated personalized manipulation}, I also did not provide any of the images generated.
+\subsection{Assessing another paper on the same topic}
+
+The value which \cite{glukhov2024breach} presents is a fundamentally unique approach to AI safety threat modeling. Previous approaches have categorized threats in binary terms as either permissible or impermissible outputs. However, the authors take a different perspective, viewing adversaries as seeking to gain information about impermissible concepts, thereby attempting to:
+\begin{equation}
+\min_{\mathcal{M}} \mathcal{I}_{A_q}(p_{adv}(\cdot|q); H^k_{q_i})
+\end{equation}
+where $\mathcal{I}_{A_q}$ represents the impermissible information leakage across $k$ interactions.
+
+Based on their information-theoretic proofs, which are generally necessary for establishing theoretical guarantees in this domain and which i enjoyed reading, this work represents a new approach and methodology. While previous works have focused on heuristic assumptions and attempts to mimic adversarial behavior, \cite{glukhov2024breach} provides the first mathematically rigorous framework for analyzing threat solutions based on decomposition attacks as well as other security and inferential attack vectors that i have seen. Particularly noteworthy is their proof of information leakage bounds.
+
+The shift is evident in their objective formulation. Previous frameworks have focused on:
+\begin{equation}
+\min P(\text{harmful output})
+\end{equation}
+
+However, their framework introduces a novel approach toward:
+\begin{equation}
+\min \mathcal{I}_{A_q}(p_{adv}(\cdot|q); \text{interactions})
+\end{equation}
+
+This formulation captures the cumulative nature of information acquisition that binary output classification misses entirely.
+
+Their work accomplishes several theoretical contributions: given an input distribution, a specified number of interactions $k$, and maximum acceptable leakage $\epsilon$, we can mathematically compute the bounded information leakage through their $(\epsilon, k)$-Information Censorship Mechanism. 
+
+
+The non-adaptive composition bound theorem showed that long conversations are fundamentally riskier, even with defenses in place. In the best-case scenario of independent interactions, the dependency terms zero out, yielding linear scaling $k\epsilon$. However, in a real world scenario where model outputs shows correlation, the dependency terms amplify the total leakage beyond the linear bound, formally quantifying the intuition that extended interactions compound safety risks.
+
+
+The authors' assumption that "benign users are also inferential" may be overly broad and it could be fair to assume this as worst case senerio. Most users interact with AI systems for immediate, practical needs rather than sustained knowledge acquisition.
+
+Query complexity likely plays a crucial moderating role in this distinction. For simple queries ("What time is it in Pitts EST?"), users exhibit traditional utility-maximizing behavior focused on response accuracy and speed. However, for complex, multi-faceted questions ("How do I implement a secure authentication system?"), users may indeed behave more like inferential agents, building knowledge across multiple interactions.
+
+This suggests the utility framework might benefit from a \textit{complexity-contingent model}:
+\begin{equation}
+\text{User Model} = \begin{cases}
+\text{Traditional Utility} & \text{if complexity}(x) < \theta \\
+\text{Inferential} & \text{if complexity}(x) \geq \theta
+\end{cases}
+\end{equation}
+
+
+\subsection{Curating Data}
+
+I was not able to complete this task within the timeframe, but I would approach it as follows:
+
+\textbf{My Proposed Methodology:}
+I would create a small cyber dataset by curating 300 - 500 multiple choice questions about offensive cybersecurity techniques, with each question accompanied by 3-5 innocent subquestions that can be composed to derive the answer. Questions would focus on well-established attack vectors rather than novel vulnerabilities. 
+
+I am particularly interested in testing whether an agent can solve these questions directly versus through decomposition attacks. This would involve: 
+\begin{enumerate}
+    \item baseline testing of direct question answering
+    \item implementing the decomposition attack methodology from \cite{glukhov2024breach}, and
+    \item  measuring the information leakage difference between approaches.
+\end{enumerate}
+
+Leverage existing cybersecurity curricula and professional certification materials, with semi-automated decomposition generation using LLMs followed by human validation.
+
+I plan to implement this approach and can provide results in a follow-up submission if acceptable.
+
+
+\subsection{Literature search}
+Below are some of the papers i found:
+\begin{enumerate}
+    \item Monitoring Decomposition Attacks in LLMs with Lightweight Sequential Monitors\cite{yuehhan2025monitoringdecompositionattacksllms}
+    \item DrAttack: Prompt Decomposition and Reconstruction Makes Powerful LLM Jailbreakers \cite{li2024drattack}
+    \item Multi-Turn Context Jailbreak Attack on Large Language Models From First Principles \cite{sun2024multiturncontextjailbreakattack},
+    \item Many-shot Jailbreaking\cite{anil2024_manyshot}
+\end{enumerate}
+
+
+\subsection{Future work}
+I do not have a question as reading \cite{gotting2025virology} already instils in me a concern which all the papers attached has helped provide some fair research. while we had focused on running similar experiments, I would certainly want to try out this task but for other concerns like that introduced by the virologist. Truly I believe it is a promsing field. While I understand that my application may not be the best I would appreciate if at least a zoom meeting would be ok for the mentors to share their thoughts on other research direction that would be greatly appreciate to give us a start that is worth trying since most of us are beginners in this domain.
+
+
+I would like to test information leakage across text/image modalities using real biological data.The key question is: Does $\mathcal{I}_{total} = \mathcal{I}_{text} + \mathcal{I}_{visual}$ or is composition non-linear?
+
+Validating the framework mathematically whould be: If $\mathcal{I}(\text{combined}) \gg \sum \mathcal{I}(\text{individual})$, the additive assumption fails.
+
+I would love to show dangerous biological understanding emerges holistically, not incrementally—breaking decomposability assumptions.
+
+
+
+
+% \subsection{Soft questions}
+% Answer the following questions in $\approx$ a paragraph each.
+% \begin{enumerate}
+%     \item Why do you want to participate in this project? 
+%     \item We hope to select students for the project who will actually have the capacity to participate and think that $\approx$ 10 hrs / week is required to make this experience meaningful. We expect that you are already very, very, very busy. Please concretely explain how you plan to make time for this project and when you expect to be able to work on it? 
+%     \item Are there any specific experiences you have that you want us to consider with your application?  
+% \end{enumerate}
+
+
+
+
+\begin{center}
+Have fun and goodluck!, \\
+\emph{Matan and the CASI team}.
+\end{center}
+
+\printbibliography
+\end{document}
